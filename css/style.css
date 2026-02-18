@@ -1,0 +1,385 @@
+/* 全局重置 & 基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 头部样式 */
+.header {
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    color: white;
+    padding: 24px 0;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-bottom: 24px;
+}
+
+.header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.header-logo {
+    font-size: 28px;
+}
+
+.header-title {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.header-subtitle {
+    font-size: 15px;
+    opacity: 0.9;
+    margin-left: 40px;
+}
+
+/* 地区导航 */
+.region-nav {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    padding: 0 8px;
+}
+
+.region-item {
+    flex: 1;
+    min-width: 200px;
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.region-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.region-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.region-logo i {
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    border-radius: 50%;
+    background: #eff6ff;
+    color: #3b82f6;
+}
+
+.region-desc {
+    font-size: 13px;
+    color: #666;
+}
+
+/* 行程卡片容器 */
+.itinerary-container {
+    margin-bottom: 32px;
+}
+
+/* 卡片样式 */
+.card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.card-header:hover {
+    background-color: #f8fafc;
+}
+
+.card-header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.day-badge {
+    background: #3b82f6;
+    color: white;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.region-tag {
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: white;
+}
+
+.shenyang-tag {
+    background: #f97316;
+}
+
+.changchun-tag {
+    background: #22c55e;
+}
+
+.harbin-tag {
+    background: #0ea5e9;
+}
+
+.changbaishan-tag {
+    background: #8b5cf6;
+}
+
+.card-toggle-icon {
+    font-size: 18px;
+    color: #64748b;
+    transition: transform 0.3s ease;
+}
+
+/* 卡片内容 */
+.card-body {
+    display: none;
+    padding: 0 24px 24px;
+}
+
+.card-body.show {
+    display: block;
+}
+
+/* 每日地图 */
+.day-map {
+    width: 100%;
+    height: 320px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 行程详情表格 */
+.itinerary-details {
+    width: 100%;
+}
+
+.itinerary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.itinerary-table th {
+    background: #f8fafc;
+    color: #334155;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.itinerary-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.itinerary-table tr:hover {
+    background: #f8fafc;
+}
+
+.time-cell {
+    font-weight: 600;
+    color: #3b82f6;
+    width: 120px;
+}
+
+.content-cell {
+    font-weight: 500;
+    width: 180px;
+}
+
+.place-cell {
+    position: relative;
+}
+
+.step-badge {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    background: #3b82f6;
+    color: white;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+.note-cell {
+    color: #64748b;
+}
+
+/* 每日贴士 */
+.daily-tips {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: #fef3c7;
+    border-left: 4px solid #f59e0b;
+    border-radius: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.daily-tips i {
+    color: #f59e0b;
+    margin-top: 2px;
+}
+
+/* 页脚样式 */
+.footer {
+    background: #1e293b;
+    color: white;
+    padding: 24px 0;
+    border-radius: 16px 16px 0 0;
+    margin-top: 40px;
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-contact {
+    font-size: 13px;
+    opacity: 0.8;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+    .header-title {
+        font-size: 20px;
+    }
+    
+    .region-nav {
+        flex-direction: column;
+    }
+    
+    .region-item {
+        min-width: 100%;
+    }
+    
+    .card-header-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .day-badge {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+    }
+    
+    .card-title {
+        font-size: 16px;
+    }
+    
+    .itinerary-table th,
+    .itinerary-table td {
+        padding: 10px 8px;
+    }
+    
+    .time-cell {
+        width: 80px;
+    }
+    
+    .content-cell {
+        width: 120px;
+    }
+    
+    .day-map {
+        height: 240px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-subtitle {
+        margin-left: 0;
+        font-size: 14px;
+    }
+    
+    .card-header {
+        padding: 16px 20px;
+    }
+    
+    .card-body {
+        padding: 0 20px 20px;
+    }
+    
+    .itinerary-table {
+        font-size: 13px;
+    }
+}

@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>东北10天精品行程 | 沈阳·长春·哈尔滨·长白山</title>
+    <!-- 外部资源 -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://webapi.amap.com/ui/1.0/main.css?v=1.0.11">
+    <!-- 本地样式 -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航栏 -->
+        <header class="header">
+            <div class="header-inner">
+                <div class="logo-container">
+                    <i class="fa-solid fa-mountain-sun header-logo"></i>
+                    <h1 class="header-title">东北10天精品行程</h1>
+                </div>
+                <p class="header-subtitle">2026.02.18–02.27 | 沉浸式东北之旅</p>
+            </div>
+        </header>
+
+        <!-- 地区LOGO导航 -->
+        <div class="region-nav">
+            <div class="region-item">
+                <div class="region-logo">
+                    <i class="fa-solid fa-landmark"></i>
+                    <span class="region-name">沈阳</span>
+                </div>
+                <div class="region-desc">盛京古韵 · 满清故里</div>
+            </div>
+            <div class="region-item">
+                <div class="region-logo">
+                    <i class="fa-solid fa-tree"></i>
+                    <span class="region-name">长春</span>
+                </div>
+                <div class="region-desc">北国春城 · 净月林海</div>
+            </div>
+            <div class="region-item">
+                <div class="region-logo">
+                    <i class="fa-solid fa-snowflake"></i>
+                    <span class="region-name">哈尔滨</span>
+                </div>
+                <div class="region-desc">冰雪之都 · 异域风情</div>
+            </div>
+            <div class="region-item">
+                <div class="region-logo">
+                    <i class="fa-solid fa-mountain"></i>
+                    <span class="region-name">长白山</span>
+                </div>
+                <div class="region-desc">神山圣水 · 天池秘境</div>
+            </div>
+        </div>
+
+        <!-- 行程卡片容器 -->
+        <div class="itinerary-container">
+            <!-- Day1 沈阳晚到 -->
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="day-badge">Day 1</span>
+                        <h2 class="card-title">2.18 初二 · 沈阳晚到</h2>
+                        <span class="region-tag shenyang-tag">沈阳</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down card-toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <!-- 每日地图 -->
+                    <div id="map1" class="day-map"></div>
+                    
+                    <!-- 行程详情 -->
+                    <div class="itinerary-details">
+                        <table class="itinerary-table">
+                            <thead>
+                                <tr>
+                                    <th>时间</th>
+                                    <th>行程内容</th>
+                                    <th>景点/地点</th>
+                                    <th>交通/备注</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="time-cell">22:00</td>
+                                    <td class="content-cell">抵达机场</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">1</span>沈阳桃仙机场
+                                    </td>
+                                    <td class="note-cell">打车至沈阳北站/中街（约40分钟）</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">23:00</td>
+                                    <td class="content-cell">入住休息</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">2</span>沈阳北站/中街
+                                    </td>
+                                    <td class="note-cell">推荐近故宫/中街的酒店</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <!-- 当日贴士 -->
+                        <div class="daily-tips">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span>夜间抵达建议提前预约接机，沈阳北站周边交通便利，便于次日出行</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day2 沈阳一日（新增太阳谷汤泉） -->
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="day-badge">Day 2</span>
+                        <h2 class="card-title">2.19 初三 · 沈阳古韵之旅</h2>
+                        <span class="region-tag shenyang-tag">沈阳</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down card-toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <div id="map2" class="day-map"></div>
+                    <div class="itinerary-details">
+                        <table class="itinerary-table">
+                            <thead>
+                                <tr>
+                                    <th>时间</th>
+                                    <th>行程内容</th>
+                                    <th>景点/地点</th>
+                                    <th>交通/备注</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="time-cell">08:30</td>
+                                    <td class="content-cell">起床早餐</td>
+                                    <td class="place-cell">-</td>
+                                    <td class="note-cell">酒店用餐，补充体力</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">09:00-11:30</td>
+                                    <td class="content-cell">游览故宫</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">1</span>沈阳故宫
+                                    </td>
+                                    <td class="note-cell">门票50元，需提前预约，建议请讲解</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">11:40-13:00</td>
+                                    <td class="content-cell">特色午餐</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">2</span>中街
+                                    </td>
+                                    <td class="note-cell">推荐老边饺子/李连贵熏肉大饼</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">13:10-15:10</td>
+                                    <td class="content-cell">参观帅府</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">3</span>张氏帅府
+                                    </td>
+                                    <td class="note-cell">门票48元，故宫步行10分钟可达</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">15:20-17:30</td>
+                                    <td class="content-cell">逛街打卡</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">4</span>中街商圈
+                                    </td>
+                                    <td class="note-cell">东北特色小吃/伴手礼采购</td>
+                                </tr>
+                                <!-- 新增太阳谷汤泉 -->
+                                <tr>
+                                    <td class="time-cell">18:00-21:00</td>
+                                    <td class="content-cell">温泉放松</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">5</span>太阳谷汤泉
+                                    </td>
+                                    <td class="note-cell">打车20分钟，门票约128元，解乏驱寒</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="daily-tips">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span>沈阳故宫下午4点停止入场，张氏帅府3点半停止入场，注意把控时间；太阳谷汤泉营业至23点，建议错峰前往</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day3 沈阳→长春 -->
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="day-badge">Day 3</span>
+                        <h2 class="card-title">2.20 初四 · 沈阳→长春</h2>
+                        <span class="region-tag changchun-tag">长春</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down card-toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <div id="map3" class="day-map"></div>
+                    <div class="itinerary-details">
+                        <table class="itinerary-table">
+                            <thead>
+                                <tr>
+                                    <th>时间</th>
+                                    <th>行程内容</th>
+                                    <th>景点/地点</th>
+                                    <th>交通/备注</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="time-cell">08:30-11:30</td>
+                                    <td class="content-cell">参观博物馆</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">1</span>辽宁省博物馆
+                                    </td>
+                                    <td class="note-cell">免费预约，打车25分钟可达</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">13:30</td>
+                                    <td class="content-cell">前往车站</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">2</span>沈阳北站
+                                    </td>
+                                    <td class="note-cell">打车10分钟，建议提前1小时到</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">14:30-16:00</td>
+                                    <td class="content-cell">高铁出行</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">3</span>沈阳北→长春站
+                                    </td>
+                                    <td class="note-cell">二等座149元，时长1.5小时</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">16:10</td>
+                                    <td class="content-cell">办理入住</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">4</span>长春站/桂林路
+                                    </td>
+                                    <td class="note-cell">推荐桂林路附近，美食集中</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">18:30-21:00</td>
+                                    <td class="content-cell">夜游打卡</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">5</span>这有山
+                                    </td>
+                                    <td class="note-cell">网红文创园区，夜景超美</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="daily-tips">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span>辽宁省博物馆周一闭馆，这有山营业至22点，适合夜间游玩</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day4 长春一日 -->
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="day-badge">Day 4</span>
+                        <h2 class="card-title">2.21 初五 · 长春自然之旅</h2>
+                        <span class="region-tag changchun-tag">长春</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down card-toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <div id="map4" class="day-map"></div>
+                    <div class="itinerary-details">
+                        <table class="itinerary-table">
+                            <thead>
+                                <tr>
+                                    <th>时间</th>
+                                    <th>行程内容</th>
+                                    <th>景点/地点</th>
+                                    <th>交通/备注</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="time-cell">08:30</td>
+                                    <td class="content-cell">起床早餐</td>
+                                    <td class="place-cell">-</td>
+                                    <td class="note-cell">建议吃东北特色早餐</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">09:30-12:00</td>
+                                    <td class="content-cell">森林公园</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">1</span>净月潭
+                                    </td>
+                                    <td class="note-cell">打车30分钟，冬季可滑雪/徒步</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">12:30-14:30</td>
+                                    <td class="content-cell">参观虎园</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">2</span>东北虎园
+                                    </td>
+                                    <td class="note-cell">净月潭旁，可投喂老虎，门票60元</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">15:00后</td>
+                                    <td class="content-cell">休整晚餐</td>
+                                    <td class="place-cell">-</td>
+                                    <td class="note-cell">推荐品尝长春烧烤/酱骨头</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="daily-tips">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span>净月潭冬季气温低，建议穿防滑鞋+保暖装备，虎园下午4点闭园</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day5 长春→哈尔滨 -->
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="day-badge">Day 5</span>
+                        <h2 class="card-title">2.22 初六 · 长春→哈尔滨</h2>
+                        <span class="region-tag harbin-tag">哈尔滨</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down card-toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <div id="map5" class="day-map"></div>
+                    <div class="itinerary-details">
+                        <table class="itinerary-table">
+                            <thead>
+                                <tr>
+                                    <th>时间</th>
+                                    <th>行程内容</th>
+                                    <th>景点/地点</th>
+                                    <th>交通/备注</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="time-cell">07:30</td>
+                                    <td class="content-cell">起床早餐</td>
+                                    <td class="place-cell">-</td>
+                                    <td class="note-cell">早点出发，避免赶车</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">08:00</td>
+                                    <td class="content-cell">前往西站</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">1</span>长春西站
+                                    </td>
+                                    <td class="note-cell">打车20分钟，提前规划路线</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">09:00-10:00</td>
+                                    <td class="content-cell">高铁出行</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">2</span>长春西→哈尔滨西
+                                    </td>
+                                    <td class="note-cell">二等座115元，时长1小时</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">10:10</td>
+                                    <td class="content-cell">办理入住</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">3</span>中央大街
+                                    </td>
+                                    <td class="note-cell">推荐中央大街附近，出行方便</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">15:00-20:00</td>
+                                    <td class="content-cell">冰雪世界</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">4</span>冰雪大世界
+                                    </td>
+                                    <td class="note-cell">必须预约，建议15点后入园看夜景</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="daily-tips">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span>冰雪大世界气温极低（-25℃左右），务必穿厚羽绒服+雪地靴+暖宝宝</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day6 哈尔滨一日 -->
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="day-badge">Day 6</span>
+                        <h2 class="card-title">2.23 初七 · 哈尔滨人文之旅</h2>
+                        <span class="region-tag harbin-tag">哈尔滨</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down card-toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <div id="map6" class="day-map"></div>
+                    <div class="itinerary-details">
+                        <table class="itinerary-table">
+                            <thead>
+                                <tr>
+                                    <th>时间</th>
+                                    <th>行程内容</th>
+                                    <th>景点/地点</th>
+                                    <th>交通/备注</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="time-cell">08:30</td>
+                                    <td class="content-cell">起床早餐</td>
+                                    <td class="place-cell">-</td>
+                                    <td class="note-cell">推荐东北早餐：豆腐脑+油条</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">09:00-11:00</td>
+                                    <td class="content-cell">市区游览</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">1</span>圣索菲亚→中央大街→松花江
+                                    </td>
+                                    <td class="note-cell">全程步行，拍俄式建筑/冰面</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">13:00-15:30</td>
+                                    <td class="content-cell">历史参观</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">2</span>731部队罪证陈列馆
+                                    </td>
+                                    <td class="note-cell">免费预约，打车25分钟，需带身份证</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">16:00后</td>
+                                    <td class="content-cell">逛街购物</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">3</span>中央大街
+                                    </td>
+                                    <td class="note-cell">采购红肠/格瓦斯等伴手礼</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">晚上</td>
+                                    <td class="content-cell">特色晚餐</td>
+                                    <td class="place-cell">-</td>
+                                    <td class="note-cell">推荐铁锅炖/俄式西餐</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="daily-tips">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span>731陈列馆参观需保持肃穆，中央大街马迭尔冰棍是必尝特色</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day7 哈尔滨→长白山 -->
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="day-badge">Day 7</span>
+                        <h2 class="card-title">2.24 初八 · 哈尔滨→长白山</h2>
+                        <span class="region-tag changbaishan-tag">长白山</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down card-toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <div id="map7" class="day-map"></div>
+                    <div class="itinerary-details">
+                        <table class="itinerary-table">
+                            <thead>
+                                <tr>
+                                    <th>时间</th>
+                                    <th>行程内容</th>
+                                    <th>景点/地点</th>
+                                    <th>交通/备注</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="time-cell">08:30</td>
+                                    <td class="content-cell">起床早餐</td>
+                                    <td class="place-cell">-</td>
+                                    <td class="note-cell">吃饱喝足，长途行程</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">09:00-14:30</td>
+                                    <td class="content-cell">市区闲逛</td>
+                                    <td class="place-cell">-</td>
+                                    <td class="note-cell">自由活动，补购保暖用品</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">14:30</td>
+                                    <td class="content-cell">前往车站</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">1</span>哈尔滨站
+                                    </td>
+                                    <td class="note-cell">打车10分钟，提前到达</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">15:30-19:10</td>
+                                    <td class="content-cell">高铁出行</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">2</span>哈尔滨→长白山站
+                                    </td>
+                                    <td class="note-cell">时长3h40m，二等座220元</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">19:20</td>
+                                    <td class="content-cell">办理入住</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">3</span>二道白河镇
+                                    </td>
+                                    <td class="note-cell">高铁站打车10分钟，近北坡</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">晚上</td>
+                                    <td class="content-cell">晚餐休闲</td>
+                                    <td class="place-cell">-</td>
+                                    <td class="note-cell">推荐温泉酒店，缓解疲劳</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="daily-tips">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span>长白山气温比哈尔滨更低，提前准备防滑链/高帮雪地靴</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day8 长白山北坡 -->
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="day-badge">Day 8</span>
+                        <h2 class="card-title">2.25 初九 · 长白山北坡核心游</h2>
+                        <span class="region-tag changbaishan-tag">长白山</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down card-toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <div id="map8" class="day-map"></div>
+                    <div class="itinerary-details">
+                        <table class="itinerary-table">
+                            <thead>
+                                <tr>
+                                    <th>时间</th>
+                                    <th>行程内容</th>
+                                    <th>景点/地点</th>
+                                    <th>交通/备注</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="time-cell">07:30</td>
+                                    <td class="content-cell">起床早餐</td>
+                                    <td class="place-cell">-</td>
+                                    <td class="note-cell">景区内无正餐，多吃点</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">08:30</td>
+                                    <td class="content-cell">前往景区</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">1</span>北坡集散中心
+                                    </td>
+                                    <td class="note-cell">打车8分钟，带好门票证件</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">12:00</td>
+                                    <td class="content-cell">入园游览</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">2</span>长白山北坡
+                                    </td>
+                                    <td class="note-cell">固定门票，含环保车</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">12:00-17:00</td>
+                                    <td class="content-cell">核心游览</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">3</span>天池→瀑布→绿渊潭
+                                    </td>
+                                    <td class="note-cell">天池需换乘越野车，视天气开放</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">17:30</td>
+                                    <td class="content-cell">返回小镇</td>
+                                    <td class="place-cell">-</td>
+                                    <td class="note-cell">景区17点停止入场，及时返程</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="daily-tips">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span>天池能否看到全凭天气，建议早起关注景区公告，备高热量零食</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day9 长白山休闲 -->
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="day-badge">Day 9</span>
+                        <h2 class="card-title">2.26 初十 · 长白山休闲游</h2>
+                        <span class="region-tag changbaishan-tag">长白山</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down card-toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <div id="map9" class="day-map"></div>
+                    <div class="itinerary-details">
+                        <table class="itinerary-table">
+                            <thead>
+                                <tr>
+                                    <th>时间</th>
+                                    <th>行程内容</th>
+                                    <th>景点/地点</th>
+                                    <th>交通/备注</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="time-cell">07:00（可选）</td>
+                                    <td class="content-cell">雾凇漂流</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">1</span>魔界漂流
+                                    </td>
+                                    <td class="note-cell">强烈推荐！打车15分钟，需提前预约</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">09:00</td>
+                                    <td class="content-cell">早餐休整</td>
+                                    <td class="place-cell">-</td>
+                                    <td class="note-cell">漂流后及时取暖，喝姜茶</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">10:00-12:00</td>
+                                    <td class="content-cell">小镇闲逛</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">2</span>美人松公园
+                                    </td>
+                                    <td class="note-cell">步行/打车，拍长白山特色松树</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">下午</td>
+                                    <td class="content-cell">打包整理</td>
+                                    <td class="place-cell">-</td>
+                                    <td class="note-cell">收拾行李，准备返程</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">晚上</td>
+                                    <td class="content-cell">特色晚餐</td>
+                                    <td class="place-cell">-</td>
+                                    <td class="note-cell">品尝长白山冷水鱼/山珍</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="daily-tips">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span>魔界漂流最佳时间是日出前后（7-9点），务必穿防水裤+救生衣</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day10 返程 -->
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-header-left">
+                        <span class="day-badge">Day 10</span>
+                        <h2 class="card-title">2.27 十一 · 长白山→惠州 返程</h2>
+                        <span class="region-tag changbaishan-tag">长白山</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down card-toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <div id="map10" class="day-map"></div>
+                    <div class="itinerary-details">
+                        <table class="itinerary-table">
+                            <thead>
+                                <tr>
+                                    <th>时间</th>
+                                    <th>行程内容</th>
+                                    <th>景点/地点</th>
+                                    <th>交通/备注</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="time-cell">08:00</td>
+                                    <td class="content-cell">起床早餐</td>
+                                    <td class="place-cell">-</td>
+                                    <td class="note-cell">最后品尝东北早餐</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">09:00-11:00</td>
+                                    <td class="content-cell">轻松闲逛</td>
+                                    <td class="place-cell">-</td>
+                                    <td class="note-cell">自由活动，采购特产</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">11:30</td>
+                                    <td class="content-cell">午餐</td>
+                                    <td class="place-cell">-</td>
+                                    <td class="note-cell">简餐即可，避免赶机</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">12:30</td>
+                                    <td class="content-cell">前往机场</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">1</span>二道白河→白山机场
+                                    </td>
+                                    <td class="note-cell">打车40分钟，提前规划</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">13:30</td>
+                                    <td class="content-cell">抵达机场</td>
+                                    <td class="place-cell">
+                                        <span class="step-badge">2</span>长白山白山机场
+                                    </td>
+                                    <td class="note-cell">提前2小时到，办理登机</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-cell">航班</td>
+                                    <td class="content-cell">返程惠州</td>
+                                    <td class="place-cell">-</td>
+                                    <td class="note-cell">结束愉快的东北之旅</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="daily-tips">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span>长白山机场较小，提前1.5小时值机即可，记得带好所有随身物品</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <div class="footer-inner">
+                <p>© 2026 东北10天精品行程 | 祝您旅途愉快</p>
+                <div class="footer-contact">
+                    <i class="fa-solid fa-phone"></i> 应急贴士：长白山景区电话 0433-5742286
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 外部脚本 -->
+    <script src="https://webapi.amap.com/maps?v=2.0&key=28c1908a3ebb48a0b67713c54155e3b0"></script>
+    <!-- 本地脚本 -->
+    <script src="js/script.js"></script>
+</body>
+</html>
